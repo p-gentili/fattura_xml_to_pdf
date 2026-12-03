@@ -6,7 +6,7 @@ Development:
 ```bash
 python3 -m venv venv
 source venv/bin/activate
-pip3 -e install .
+pip3 install -e .
 ```
 
 Install (via _pipx_):
@@ -16,9 +16,17 @@ pipx install .
 
 Run:
 ```bash
-fattura2pdf <path_to_xml>
+fattura2pdf <path_to_xml>                      # auto-detect the invoice format
+fattura2pdf --xsl pa <path_to_xml>             # force a specific stylesheet
 ```
+This writes `<name>.html` and `<name>.pdf` in the current directory.
 
 ## Fogli di stile
-- [SDI](https://www.fatturapa.gov.it/it/norme-e-regole/documentazione-fattura-elettronica/formato-fatturapa/)
-    - [1.2.2](https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.2.2/Foglio_di_stile_fattura_ordinaria_ver1.2.2.xsl)
+Official stylesheets from [SDI](https://www.fatturapa.gov.it/it/norme-e-regole/documentazione-fattura-elettronica/formato-fatturapa/) (specifiche tecniche v1.5).
+With `--xsl auto` (default) the stylesheet is chosen from the `versione` attribute of the XML.
+
+| `--xsl` | Formato | Foglio di stile |
+|---|---|---|
+| `ordinaria` (alias `sdi`) | FPR12 – fattura ordinaria (B2B/B2C) | [1.2.4](https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.5/Foglio_di_stile_fattura_ordinaria_ver1.2.4.xsl) |
+| `pa` | FPA12 – fattura verso la PA | [1.2.4](https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.5/Foglio_di_stile_fatturaPA_v1.2.4.xsl) |
+| `semplificata` | FSM10 – fattura semplificata | [1.0.3](https://www.fatturapa.gov.it/export/documenti/fatturapa/v1.5/Foglio_di_stile_VFSM10_v1.0.3.xsl) |
