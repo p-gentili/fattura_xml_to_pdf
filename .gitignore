@@ -1,4 +1,7 @@
-output.pdf
 venv
 *.egg-info
 **/__pycache__
+build
+dist
+*.html
+*.pdf

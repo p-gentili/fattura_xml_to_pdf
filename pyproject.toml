@@ -24,5 +24,8 @@ fattura2pdf = "src.main:main"
 "Bug Tracker" = "https://github.com/p-gentili/fattura_xml_to_pdf/issues"
 
 [tool.setuptools]
-packages = ["src"]
+packages = ["src", "src.styles"]
+
+[tool.setuptools.package-data]
+"src.styles" = ["*.xsl"]
 
