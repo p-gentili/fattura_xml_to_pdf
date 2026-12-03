@@ -2,16 +2,17 @@
 A simple Python script for formatting and printing any Italian plain XML invoice to HTML and PDF.
 
 ## Getting started
+Requires [uv](https://docs.astral.sh/uv/).
+
 Development:
 ```bash
-python3 -m venv venv
-source venv/bin/activate
-pip3 install -e .
+uv sync                                        # create .venv and install the project
+uv run fattura2pdf <path_to_xml>
 ```
 
-Install (via _pipx_):
+Install as a tool:
 ```bash
-pipx install .
+uv tool install .
 ```
 
 Run:
