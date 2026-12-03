@@ -1,5 +1,5 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=84.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
@@ -12,8 +12,8 @@ description = "A small utility to convert italian XML invoices to PDF."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "lxml",
-    "xhtml2pdf"
+    "lxml>=6.2.1",
+    "xhtml2pdf>=0.2.29",
 ]
 
 [project.scripts]
