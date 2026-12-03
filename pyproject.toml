@@ -1,10 +1,10 @@
 [build-system]
-requires = ["setuptools>=61.0"]
+requires = ["setuptools>=84.2"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "fattura_xml_to_pdf"
-version = "0.0.1"
+version = "0.1.0"
 authors = [
   { name="Paolo Gentili", email="gentilipaolo92@gmail.com" },
 ]
@@ -12,8 +12,8 @@ description = "A small utility to convert italian XML invoices to PDF."
 readme = "README.md"
 requires-python = ">=3.10"
 dependencies = [
-    "lxml",
-    "xhtml2pdf"
+    "lxml>=6.2.1",
+    "xhtml2pdf>=0.2.29",
 ]
 
 [project.scripts]
@@ -24,5 +24,8 @@ fattura2pdf = "src.main:main"
 "Bug Tracker" = "https://github.com/p-gentili/fattura_xml_to_pdf/issues"
 
 [tool.setuptools]
-packages = ["src"]
+packages = ["src", "src.styles"]
+
+[tool.setuptools.package-data]
+"src.styles" = ["*/*.xsl"]
 
