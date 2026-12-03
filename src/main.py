@@ -1,4 +1,6 @@
 import argparse
+import logging
+import sys
 from io import BytesIO
 from pathlib import Path
 
@@ -6,6 +8,10 @@ import lxml.etree as ET
 from xhtml2pdf import pisa
 
 STYLES_DIR = Path(__file__).parent / "styles"
+
+# The SdI stylesheets use CSS that xhtml2pdf ignores (box-shadow, float):
+# harmless for the PDF, so don't warn about it on every run.
+logging.getLogger("xhtml2pdf.parser").setLevel(logging.ERROR)
 
 # Stylesheet name -> file in STYLES_DIR
 STYLES = {
@@ -40,9 +46,23 @@ def convert(xml_file: Path, style: str = "auto") -> None:
 
     dom = ET.parse(xml_file)
 
+    detected = detect_style(dom)
     style = ALIASES.get(style, style)
     if style == "auto":
-        style = detect_style(dom)
+        style = detected
+    elif style != detected:
+        # FSM10 lives in a different XML namespace than FPR12/FPA12: the
+        # stylesheet would match nothing and produce an empty document.
+        if "semplificata" in (style, detected):
+            raise ValueError(
+                f"{xml_file} is a '{detected}' invoice and cannot be rendered "
+                f"with the '{style}' stylesheet"
+            )
+        print(
+            f"warning: {xml_file} is a '{detected}' invoice, "
+            f"rendering it with the '{style}' stylesheet",
+            file=sys.stderr,
+        )
 
     transform = ET.XSLT(ET.parse(STYLES_DIR / STYLES[style]))
     newdom = transform(dom)
@@ -69,7 +89,10 @@ def main(argv=None):
     )
 
     args = parser.parse_args(argv)
-    convert(Path(args.xml), args.xsl)
+    try:
+        convert(Path(args.xml), args.xsl)
+    except ValueError as e:
+        parser.error(str(e))
 
 
 if __name__ == "__main__":
