@@ -27,5 +27,5 @@ fattura2pdf = "src.main:main"
 packages = ["src", "src.styles"]
 
 [tool.setuptools.package-data]
-"src.styles" = ["*.xsl"]
+"src.styles" = ["*/*.xsl"]
 
